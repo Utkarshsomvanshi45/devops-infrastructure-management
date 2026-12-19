@@ -1,0 +1,34 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Python virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# Log files
+*.log
+logs/
+
+# Private keys and certificates
+*.key
+*.pem
+
+# Temporary files
+*.tmp
+*.swp
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
