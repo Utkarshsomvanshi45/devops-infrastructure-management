@@ -50,4 +50,4 @@ updated throughout the project.
 
 ## Project Status
 
-Status: Secured with SSH keys and a ufw firewall.
+Status: Deployed behind nginx and managed by systemd, secured with SSH keys and a ufw firewall.
