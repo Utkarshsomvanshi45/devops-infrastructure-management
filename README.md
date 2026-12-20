@@ -47,3 +47,7 @@ Currently under development.
 Architecture, installation instructions, deployment
 procedures, and troubleshooting documentation will be
 updated throughout the project.
+
+## Project Status
+
+Status: In development
