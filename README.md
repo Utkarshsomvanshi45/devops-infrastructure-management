@@ -50,4 +50,4 @@ updated throughout the project.
 
 ## Project Status
 
-Status: In development
+Status: Secured with SSH keys and a ufw firewall.
