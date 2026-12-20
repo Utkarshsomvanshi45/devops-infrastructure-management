@@ -1,0 +1,19 @@
+[Unit]
+Description=InfraMonitor Flask application (gunicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=inframonitor
+Group=inframonitor
+WorkingDirectory=/opt/inframonitor/app
+EnvironmentFile=/etc/inframonitor/inframonitor.env
+ExecStart=/opt/inframonitor/venv/bin/gunicorn --workers 2 --bind ${APP_HOST}:${APP_PORT} app:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
