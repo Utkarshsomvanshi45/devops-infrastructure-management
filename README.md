@@ -50,4 +50,4 @@ updated throughout the project.
 
 ## Project Status
 
-Status: In development
+Status: Deployed behind nginx and managed by systemd.
