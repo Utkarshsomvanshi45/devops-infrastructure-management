@@ -20,30 +20,16 @@ Take a simple web app live as a DevOps engineer would:
 
 ## Architecture
 
-```
-  Client (browser / curl)
-          |  HTTP :80
-          v
-  +------------------------------+
-  |  ufw firewall                |   allows only 22 (SSH), 80 (HTTP), 443 (HTTPS)
-  +------------------------------+
-          |
-          v
-  +------------------------------+
-  |  nginx  (0.0.0.0:80)         |   reverse proxy
-  +------------------------------+
-          |  proxy_pass http://127.0.0.1:5000
-          v
-  +------------------------------+
-  |  gunicorn + Flask app        |   bound to 127.0.0.1:5000 (not public)
-  |  user: inframonitor          |   managed by systemd (inframonitor.service)
-  +------------------------------+
-          ^
-          |  GET /health every 5 min (cron)
-  +------------------------------+
-  |  health_check.sh             |   disk / memory / CPU / app check -> timestamped log
-  +------------------------------+
-```
+![InfraMonitor architecture](docs/architecture.png)
+
+**How to read it:**
+
+1. A client (browser or `curl`) sends an HTTP request to port 80. The firewall (ufw) only lets ports 22, 80 and 443 through.
+2. **nginx** (reverse proxy, `0.0.0.0:80`) accepts the request and forwards it with `proxy_pass` to `127.0.0.1:5000`.
+3. **gunicorn** runs the **Flask** app as the unprivileged user `inframonitor`. It listens on the loopback address only, so it is not reachable from outside.
+4. **systemd** starts the service on boot and restarts it on failure. Its settings come from `/etc/inframonitor/inframonitor.env`.
+5. **sshd** is the other entry point (port 22), with key-only login and root login disabled.
+6. **health_check.sh** runs from cron every 5 minutes. It checks disk, memory, CPU and `GET /health`, and writes a timestamped log.
 
 | Component | Location |
 |-----------|----------|
